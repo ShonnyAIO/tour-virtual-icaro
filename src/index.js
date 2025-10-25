@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './styles/index.css';
 import App from './App';
+import Debug from './components/debug';
 import VideoPlayer from './pages/videoplayer';
 import reportWebVitals from './reportWebVitals';
 
@@ -11,6 +12,7 @@ root.render(
     <BrowserRouter>
     <Routes>
         <Route path="/" element={<App />} />
+        <Route path="/debug" element={<Debug />} />
         <Route path="/video/:id" element={ <VideoPlayer /> } />
     </Routes>
     </BrowserRouter>

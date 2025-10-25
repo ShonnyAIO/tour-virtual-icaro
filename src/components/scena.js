@@ -1,13 +1,74 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Pannellum } from "pannellum-react";
-import dataScene from "../helpers/dataScene";
+import { Settings, RotateCcw, CornerDownLeft } from 'lucide-react';
+import { transformScenes } from "../helpers/dataScene";
 
 export default function Scene() {
-
-    const [scene, setScene] = useState(dataScene['insideOne']);
-
+    const [scenes, setScenes] = useState({});
+    const [scene, setScene] = useState({});
     const [sceneName, setsceneName] = useState('insideOne');
     const [previosScene, setPreviosScene] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                setIsLoading(true);
+                
+                // Primero intentamos cargar desde localStorage
+                const savedScenes = localStorage.getItem('tourScenes');
+                if (savedScenes) {
+                    const parsedScenes = JSON.parse(savedScenes);
+                    setScenes(parsedScenes);
+                    setScene(parsedScenes['insideOne'] || {});
+                } else {
+
+                    // Luego hacemos la petición a la API
+                    const response = await fetch('http://localhost:3000/api/scenes/origin');
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+
+                    // Transformamos los datos usando la función transformScenes
+                    const transformedScenes = transformScenes(data.data);
+                    console.log('Transformed scenes:', transformedScenes);
+                    
+                    // Actualizamos el estado con los datos transformados
+                    if (Object.keys(transformedScenes).length > 0) {
+                        const firstSceneKey = Object.keys(transformedScenes)[0];
+                        setScenes(transformedScenes);
+                        setScene(transformedScenes[firstSceneKey] || {});
+                        
+                        // Guardamos en localStorage para futuras cargas
+                        localStorage.setItem('tourScenes', JSON.stringify(transformedScenes));
+                    }
+                    
+                }
+
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                setError(error.message);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        fetchData();
+    }, []);
+
+    // Mostrar estado de carga
+    if (isLoading) {
+        return <div>Cargando escenas...</div>;
+    }
+
+    // Mostrar error si lo hay
+    if (error) {
+        return <div>Error al cargar las escenas: {error}</div>;
+    }
 
     const hotSpots = (element, i) => {
 
@@ -34,7 +95,7 @@ export default function Scene() {
                 handleClick={() => {
                     setPreviosScene(previosScene => [...previosScene, element.scene]);
                     setsceneName(element.scene);
-                    setScene(dataScene[element.scene]);
+                    setScene(scenes[element.scene]);
                 }}
             />
         );
@@ -85,21 +146,29 @@ export default function Scene() {
                 }
 
                 if (previosScene.length > 0) {
-                    setScene(dataScene[previosScene.pop()]);
+                    const prevSceneName = previosScene.pop();
+                    setScene(scenes[prevSceneName]);
                 } else {
-                    setScene(dataScene['insideOne']);
+                    setScene(scenes['insideOne']);
                 }
 
             }}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-arrow-left"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>
+                <CornerDownLeft size={24} />
             </div> : ''}
 
             <div className="reset-recorrido" onClick={() => {
-
-                setScene(dataScene['insideOne']);
+                setPreviosScene([]);
+                setScene(scenes['insideOne']);
             }}>
-                <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  strokeWidth="2"  strokeLinecap="round"  strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-reload"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /><path d="M20 4v5h-5" /></svg>
+                <RotateCcw size={24} />
             </div>
+            
+            <a href="/debug" className="admin-btn" onClick={(e) => {
+                e.preventDefault();
+                window.location.href = '/debug';
+            }}>
+                <Settings size={24} />
+            </a>
         </>
     );
 }

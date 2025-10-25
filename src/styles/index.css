@@ -5,30 +5,56 @@
 
 .return-recorrido {
     position: absolute;
-    background-color: #fff;
+    background-color: #667eea;
+    color: white;
     text-align: center;
-    top: 5px;
+    top: 7px;
     left: 5px;
-    height: 25px;
-    width: 25px;
+    height: 30px;
+    width: 30px;
     padding: 0.5em;
     border: none;
     border-radius: 30%;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.return-recorrido:hover {
+    background-color: #5a67d8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
 .reset-recorrido{
     position: absolute;
-    background-color: #fff;
+    background-color: #667eea;
+    color: white;
     text-align: center;
-    top: 60px;
+    top: 65px;
     left: 5px;
-    height: 25px;
-    width: 25px;
+    height: 30px;
+    width: 30px;
     padding: 0.5em;
     border: none;
     border-radius: 30%;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.reset-recorrido:hover {
+    background-color: #5a67d8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
 .inmersiveClass::after{
@@ -54,3 +80,30 @@
     width: 45px !important;
     height: 45px !important;
 } */
+
+.admin-btn {
+    position: absolute;
+    background-color: #667eea;
+    color: white;
+    text-align: center;
+    top: 120px;
+    left: 5px;
+    height: 30px;
+    width: 30px;
+    padding: 0.5em;
+    border: none;
+    border-radius: 30%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.admin-btn:hover {
+    background-color: #5a67d8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}

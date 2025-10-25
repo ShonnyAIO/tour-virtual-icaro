@@ -1,43 +1,35 @@
 // import insideOne from '../images/ICARO_1.jpg';
-import insideTest from '../images/SALA_2.jpg';
+// import insideTest from '../images/SALA_2.jpg';
 import insideTwo from '../images/SALA_1.jpg'; 
 import pasilloDos from '../images/PASILLO_2.jpg';
+
+/**
+ * Transforms scene data by replacing numeric keys with their id_scene values
+ * @param {Object} scenes - The scenes object with numeric keys
+ * @returns {Object} New object with id_scene as keys
+ */
+export const transformScenes = (scenes) => {
+  return Object.values(scenes).reduce((acc, scene) => {
+    if (scene && scene.id_scene) {
+      acc[scene.id_scene] = { ...scene };
+    }
+    return acc;
+  }, {});
+};
 
 const Scene = {
     insideOne: {
         title : "Sala STEM",
-        image : insideTest,
+        image : "https://pub-88d3a8d734c4456ebc5ad4277ae54884.r2.dev/SALA_1.jpg",
         pitch : -4.294711748894169,
         yaw : -22.505222725306716,
         hfov : 200,
         hostSpots : {
-            /*primer_punto : {
-                type: 'info',
-                pitch : -21.696123267455846,
-                yaw :  -37.20072163589748,
-                text : 'CPU DELL',
-                url : 'https://articulo.mercadolibre.com.ve/MLV-561942865-computadora-dell-cpu-intel-i5-8gb-500gb-optiplex-tienda-_JM#polycard_client=search-nordic&position=1&search_layout=grid&type=item&tracking_id=47dcf0e7-c1e1-4fc1-bfa7-88d9b8ed8e91',
-                cssClass : 'infoSpotElement'
-            },
-            segundo_punto : {
-                type : 'custom',
-                pitch : -14.102829964881176,
-                yaw: 80.27662741602644,
-                url : 'https://youtu.be/FVtBk4OrzcA',
-                cssClass : 'hotSpotElement',
-            },
-            sala_inmersiva : {
-                type: 'custom',
-                pitch : -21.312180708800273,
-                yaw : 179.19588347346135,
-                url : 'https://framevr.io/cme-microscopia-mincyt',
-                cssClass : 'inmersiveClass'
-            },*/
             pasillo_2_scene : {
                 type : 'custom',
                 pitch :-5.967546874205235,
                 yaw : -46.1698115182981,
-                scene : 'pasillo2',
+                scene : 'insideTwo',
                 cssClass :'moveScene'
             },
         }
